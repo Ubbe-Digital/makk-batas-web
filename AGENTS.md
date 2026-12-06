@@ -81,9 +81,10 @@ ese correo. La configuración está en `.pages.yml` y debe mantenerse alineada c
 - Cada push a `contenido` dispara `publicar-contenido.yml`: fusiona en `main`,
   ordena las fotos, las reduce a 2000 px (`scripts/reducir-fotos.mjs`), corre
   `astro check` y el build, y si todo pasa sube a `main` y lanza el deploy. Si
-  falla, `main` no cambia y se abre un issue; además, si el repo tiene los
-  secretos `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`, avisa por Telegram al
-  grupo de Makk y Kevin (Makk no ve los issues). Sin ellos ese paso no hace nada.
+  falla, `main` no cambia, se abre un issue y llega un aviso al teléfono de
+  Kevin por el notifier (ntfy propio, `Ubbe-Digital/notifier`, tema
+  `sys-deploys`, secreto `NTFY_DEPLOYS_TOKEN`). Ya no se avisa por Telegram
+  (desde 2026-12-06): Makk no recibe avisos automáticos.
 - Las fotos de la portada tienen su propia fuente de media (`portada` en `.pages.yml`, carpeta `src/assets/portada/`); `ordenar-fotos.mjs` no las toca. Cada campo de imagen elige su fuente con `options.media`.
 - Pages CMS no puede subir a la carpeta de cada modelo: las fotos caen sueltas
   en `src/assets/modelos/` con nombre aleatorio (`rename: random`).
@@ -156,5 +157,5 @@ Settings > Pages la fuente es "GitHub Actions" y el dominio es
   servicio externo** (mapa, video, fuente, otro script) hay que sumarlo ahí, o
   el navegador lo bloquea. Un `<meta>` no admite `frame-ancestors`.
 - **El repo es público**: no subir secretos, datos de clientes ni precios. Los
-  secretos de Actions (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`) viven en
-  Settings > Secrets, no en el código.
+  secretos de Actions (`NTFY_DEPLOYS_TOKEN`) viven en Settings > Secrets, no
+  en el código.
