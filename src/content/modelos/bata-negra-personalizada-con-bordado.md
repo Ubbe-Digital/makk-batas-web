@@ -8,7 +8,7 @@ para:
   - hombre
 fotos:
   - ../../assets/modelos/bata-negra-personalizada-con-bordado/06.jpg
-  - ../../assets/modelos/bata-negra-personalizada-con-bordado/07.jpg
+  - ../../assets/modelos/bata-negra-personalizada-con-bordado/11.jpg
   - ../../assets/modelos/bata-negra-personalizada-con-bordado/08.jpg
   - ../../assets/modelos/bata-negra-personalizada-con-bordado/09.jpg
   - ../../assets/modelos/bata-negra-personalizada-con-bordado/10.jpg
