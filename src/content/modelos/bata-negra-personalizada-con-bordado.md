@@ -7,11 +7,11 @@ bordado: Si
 para:
   - hombre
 fotos:
-  - ../../assets/modelos/b3888b8b0891db7a4baebd69.jpg
-  - ../../assets/modelos/7be02c80513c77c115cafeaa.jpg
-  - ../../assets/modelos/4f4439abdd421970750f14d7.jpg
-  - ../../assets/modelos/45bcae1a0607343e691b9469.jpg
-  - ../../assets/modelos/88b35102a79ea267fec889a3.jpg
+  - ../../assets/modelos/bata-negra-personalizada-con-bordado/06.jpg
+  - ../../assets/modelos/bata-negra-personalizada-con-bordado/07.jpg
+  - ../../assets/modelos/bata-negra-personalizada-con-bordado/08.jpg
+  - ../../assets/modelos/bata-negra-personalizada-con-bordado/09.jpg
+  - ../../assets/modelos/bata-negra-personalizada-con-bordado/10.jpg
 destacado: false
 disponible: true
 orden: 101
