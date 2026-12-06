@@ -65,10 +65,18 @@ son pedidos ya entregados.
 ### Pages CMS
 
 Makk y los colaboradores gestionan modelos y bordados desde
-https://app.pagescms.org (login con GitHub; Kevin los invita al repo). La
-configuración está en `.pages.yml` y debe mantenerse alineada con
+https://app.pagescms.org/github/ubbe-digital/makk-batas-web/contenido. Kevin
+entra con GitHub; los colaboradores no necesitan cuenta de GitHub: Kevin los
+invita por correo desde **Collaborators** y entran con un código que les llega a
+ese correo. La configuración está en `.pages.yml` y debe mantenerse alineada con
 `src/content.config.ts`.
 
+- **Pages CMS 3.x** (el servicio alojado migró el 2026-12-01). Las rutas
+  pasaron a `/github/<dueño>/<repo>/<rama>` y los enlaces viejos
+  (`app.pagescms.org/ubbe-digital/makk-batas-web/contenido`) ya no redirigen.
+  Las sesiones y las invitaciones de 2.x dejaron de valer: todos entran de
+  nuevo. Si el panel falla, revisar primero **Configuration**, donde la 3.x
+  marca los errores del `.pages.yml`.
 - El CMS **debe trabajar sobre la rama `contenido`**, no sobre `main`.
 - Cada push a `contenido` dispara `publicar-contenido.yml`: fusiona en `main`,
   ordena las fotos, las reduce a 2000 px (`scripts/reducir-fotos.mjs`), corre
@@ -92,7 +100,7 @@ configuración está en `.pages.yml` y debe mantenerse alineada con
   `GITHUB_TOKEN` no corren el CI) y lo fusiona. Requiere la opción "Allow
   GitHub Actions to create and approve pull requests". Si el CMS intenta escribir
   en `main`, GitHub lo rechaza; el enlace directo a la rama evita el error:
-  https://app.pagescms.org/ubbe-digital/makk-batas-web/contenido
+  https://app.pagescms.org/github/ubbe-digital/makk-batas-web/contenido
   (`avisar-cms-en-main.yml` queda como respaldo si el ruleset se desactiva).
 - La URL de un modelo es el nombre de su archivo (`<slug>.md` →
   `/catalogo/<slug>/`) y se crea a partir del nombre del modelo. Si se renombra
