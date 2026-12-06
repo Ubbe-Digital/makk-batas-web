@@ -7,10 +7,10 @@ bordado: Kim
 para:
   - mujer
 fotos:
-  - ../../assets/modelos/0a4f594b0111bbd8434e07dd.jpg
-  - ../../assets/modelos/4c2eeecfa4acebe72f95a8b2.jpg
-  - ../../assets/modelos/9104e40c2f4ccd46cefc2514.jpg
-  - ../../assets/modelos/4b40f282e8762ff2a384d392.jpg
+  - ../../assets/modelos/bata-rosada-clasica-personalizada/01.jpg
+  - ../../assets/modelos/bata-rosada-clasica-personalizada/02.jpg
+  - ../../assets/modelos/bata-rosada-clasica-personalizada/03.jpg
+  - ../../assets/modelos/bata-rosada-clasica-personalizada/04.jpg
 destacado: false
 disponible: true
 orden: 100
