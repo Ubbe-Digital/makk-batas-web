@@ -176,30 +176,21 @@ jobs:
             gh issue create --title "$titulo" --body "Los cambios de la rama \`contenido\` no se publicaron: el sitio no compila con ellos o hay un conflicto con \`main\`. Detalle: $url"
           fi
 
-      # Makk no tiene cuenta de GitHub y no ve el issue de arriba: el aviso va a
-      # un chat de Telegram (grupo con Makk y Kevin). Queda inactivo mientras
-      # falte algun secreto del repo (Settings > Secrets and variables > Actions):
-      #   TELEGRAM_BOT_TOKEN  token que da @BotFather al crear el bot
-      #   TELEGRAM_CHAT_ID    id del grupo (numero negativo)
-      - name: Avisar por Telegram si fallo
+      # Aviso al telefono por el ntfy propio (Ubbe-Digital/notifier). Usa el tema
+      # sys-deploys de deploy.yml: una publicacion fallida es un deploy que no
+      # salio. Inactivo sin el secreto NTFY_DEPLOYS_TOKEN.
+      - name: Avisar por ntfy si fallo
         if: failure()
         continue-on-error: true
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NTFY_TOKEN: ${{ secrets.NTFY_DEPLOYS_TOKEN }}
+          SISTEMA: MAKK Batas (web)
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
-            echo "Faltan los secretos de Telegram: no se envia el aviso."
-            exit 0
-          fi
-          texto=$(printf '%s\n\n%s\n\n%s' \
-            "⚠️ Catálogo MAKK: un cambio guardado en el panel no se pudo publicar." \
-            "No se perdió nada: lo guardado sigue en el panel y el sitio publicado se queda como estaba. Kevin ya fue avisado y lo revisa; no hace falta hacer nada." \
-            "Detalle técnico (Kevin): $RUN_URL")
-          curl --silent --show-error --fail \
-            --data-urlencode "chat_id=$TELEGRAM_CHAT_ID" \
-            --data-urlencode "text=$texto" \
-            --data-urlencode "disable_web_page_preview=true" \
-            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" > /dev/null
-          echo "Aviso enviado a Telegram"
+          [ -n "$NTFY_TOKEN" ] || { echo "sin NTFY_DEPLOYS_TOKEN: no se avisa"; exit 0; }
+          curl -fsS --max-time 15 -o /dev/null \
+            -H "Authorization: Bearer $NTFY_TOKEN" \
+            -H "Title: $SISTEMA: publicacion del CMS fallida" -H "Priority: 4" -H "Tags: x" -H "Click: $RUN_URL" \
+            --data-binary "$SISTEMA · cambios de contenido sin publicar · ${GITHUB_SHA::7} por $GITHUB_ACTOR" \
+            https://push.ubbedigital.com/sys-deploys \
+            || echo "no se pudo avisar: ntfy no respondio"

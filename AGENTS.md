@@ -65,17 +65,26 @@ son pedidos ya entregados.
 ### Pages CMS
 
 Makk y los colaboradores gestionan modelos y bordados desde
-https://app.pagescms.org (login con GitHub; Kevin los invita al repo). La
-configuración está en `.pages.yml` y debe mantenerse alineada con
+https://app.pagescms.org/github/ubbe-digital/makk-batas-web/contenido. Kevin
+entra con GitHub; los colaboradores no necesitan cuenta de GitHub: Kevin los
+invita por correo desde **Collaborators** y entran con un código que les llega a
+ese correo. La configuración está en `.pages.yml` y debe mantenerse alineada con
 `src/content.config.ts`.
 
+- **Pages CMS 3.x** (el servicio alojado migró el 2026-12-01). Las rutas
+  pasaron a `/github/<dueño>/<repo>/<rama>` y los enlaces viejos
+  (`app.pagescms.org/ubbe-digital/makk-batas-web/contenido`) ya no redirigen.
+  Las sesiones y las invitaciones de 2.x dejaron de valer: todos entran de
+  nuevo. Si el panel falla, revisar primero **Configuration**, donde la 3.x
+  marca los errores del `.pages.yml`.
 - El CMS **debe trabajar sobre la rama `contenido`**, no sobre `main`.
 - Cada push a `contenido` dispara `publicar-contenido.yml`: fusiona en `main`,
   ordena las fotos, las reduce a 2000 px (`scripts/reducir-fotos.mjs`), corre
   `astro check` y el build, y si todo pasa sube a `main` y lanza el deploy. Si
-  falla, `main` no cambia y se abre un issue; además, si el repo tiene los
-  secretos `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`, avisa por Telegram al
-  grupo de Makk y Kevin (Makk no ve los issues). Sin ellos ese paso no hace nada.
+  falla, `main` no cambia, se abre un issue y llega un aviso al teléfono de
+  Kevin por el notifier (ntfy propio, `Ubbe-Digital/notifier`, tema
+  `sys-deploys`, secreto `NTFY_DEPLOYS_TOKEN`). Ya no se avisa por Telegram
+  (desde 2026-12-06): Makk no recibe avisos automáticos.
 - Las fotos de la portada tienen su propia fuente de media (`portada` en `.pages.yml`, carpeta `src/assets/portada/`); `ordenar-fotos.mjs` no las toca. Cada campo de imagen elige su fuente con `options.media`.
 - Pages CMS no puede subir a la carpeta de cada modelo: las fotos caen sueltas
   en `src/assets/modelos/` con nombre aleatorio (`rename: random`).
@@ -92,7 +101,7 @@ configuración está en `.pages.yml` y debe mantenerse alineada con
   `GITHUB_TOKEN` no corren el CI) y lo fusiona. Requiere la opción "Allow
   GitHub Actions to create and approve pull requests". Si el CMS intenta escribir
   en `main`, GitHub lo rechaza; el enlace directo a la rama evita el error:
-  https://app.pagescms.org/ubbe-digital/makk-batas-web/contenido
+  https://app.pagescms.org/github/ubbe-digital/makk-batas-web/contenido
   (`avisar-cms-en-main.yml` queda como respaldo si el ruleset se desactiva).
 - La URL de un modelo es el nombre de su archivo (`<slug>.md` →
   `/catalogo/<slug>/`) y se crea a partir del nombre del modelo. Si se renombra
@@ -148,5 +157,5 @@ Settings > Pages la fuente es "GitHub Actions" y el dominio es
   servicio externo** (mapa, video, fuente, otro script) hay que sumarlo ahí, o
   el navegador lo bloquea. Un `<meta>` no admite `frame-ancestors`.
 - **El repo es público**: no subir secretos, datos de clientes ni precios. Los
-  secretos de Actions (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`) viven en
-  Settings > Secrets, no en el código.
+  secretos de Actions (`NTFY_DEPLOYS_TOKEN`) viven en Settings > Secrets, no
+  en el código.

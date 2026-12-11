@@ -32,6 +32,8 @@ https://claude.ai/code/artifact/c9f6888c-6041-4155-a5e6-9b2c5a51936d
       `@makk_batas_bot`, secretos `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`).
       Probado con un fallo controlado: `main` quedó intacta, se abrió el issue,
       llegó el aviso y la publicación siguiente lo cerró sola.
+      **Reemplazado el 2026-12-06** por el notifier (ntfy, tema `sys-deploys`):
+      los avisos llegan solo a Kevin y se borró `probar-telegram.yml`.
 - [x] **Rotar el token del bot de Telegram** (2026-10-07): el anterior se revocó
       en @BotFather y el vigente está en el secreto `TELEGRAM_BOT_TOKEN`.
 - [ ] **Terminar de probar el CMS** (pruebas manuales, sin urgencia). Ya hecho:
